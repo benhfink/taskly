@@ -11,6 +11,204 @@ const quotes = [
     `"i didn't fail the test. i just found 100 ways to do it wrong." -benjamin franklin`
 ];
 
+const states = [
+    'Alabama',
+    'Alaska',
+    'Arizona',
+    'Arkansas',
+    'California',
+    'Colorado',
+    'Connecticut',
+    'Delaware',
+    'Florida',
+    'Georgia',
+    'Hawaii',
+    'Idaho',
+    'Illinois',
+    'Indiana',
+    'Iowa',
+    'Kansas',
+    'Kentucky',
+    'Louisiana',
+    'Maine',
+    'Maryland',
+    'Massachusetts',
+    'Michigan',
+    'Minnesota',
+    'Mississippi',
+    'Missouri',
+    'Montana',
+    'Nebraska',
+    'Nevada',
+    'New Hampshire',
+    'New Jersey',
+    'New Mexico',
+    'New York',
+    'North Carolina',
+    'North Dakota',
+    'Ohio',
+    'Oklahoma',
+    'Oregon',
+    'Pennsylvania',
+    'Rhode Island',
+    'South Carolina',
+    'South Dakota',
+    'Tennessee',
+    'Texas',
+    'Utah',
+    'Vermont',
+    'Virginia',
+    'Washington',
+    'West Virginia',
+    'Wisconsin',
+    'Wyoming'
+];
+
+stateAbbreviations = [
+    'Ala.',
+    'Alaska',
+    'Ariz.',
+    'Ark.',
+    'Calif.',
+    'Colo.',
+    'Conn.',
+    'Del.',
+    'Fla.',
+    'Ga.',
+    'Hawaii',
+    'Idaho',
+    'Ill.',
+    'Ind.',
+    'Iowa',
+    'Kans.',
+    'Ky.',
+    'La.',
+    'Maine',
+    'Md.',
+    'Mass.',
+    'Mich.',
+    'Minn.',
+    'Miss.',
+    'Mo.',
+    'Mont.',
+    'Neb.',
+    'Nev.',
+    'N.H.',
+    'N.J.',
+    'N.M.',
+    'N.Y.',
+    'N.C.',
+    'N.D.',
+    'Ohio',
+    'Okla.',
+    'Ore.',
+    'Pa.',
+    'R.I.',
+    'S.C.',
+    'S.D.',
+    'Tenn.',
+    'Tex.',
+    'Utah',
+    'Vt.',
+    'Va.',
+    'Wash.',
+    'W.Va.',
+    'Wis.',
+    'Wyo.'
+];
+
+console.log('%ctaskly', 'font-family: Lato, Helvetica, sans-serif;font-size: 30px;');
+console.log(`%cthe best way to organize and prioritize.\n${quotes[Math.floor(Math.random() * 10)]}`, 'font-family: Lato, Helvetica, sans-serif;');
+console.log('%csource code copyright © 2025 taskly productivity, inc. all rights reserved. \nreplication of this or any code involved in the operation and maintenance of the taskly application in any form is unlawful.', 'font-family: Lato, Helvetica, sans-serif');
+const userBrowser = () => {
+    const userAgent = navigator.userAgent;
+    let browserType;
+
+    if (userAgent.includes('Firefox')) {
+        browserType = 'Firefox';
+    } else if (userAgent.includes('Chrome') && !userAgent.includes('Edg')) {
+        browserType = 'Chrome';
+    } else if (userAgent.includes('Safari') && !userAgent.includes('Chrome')) {
+        browserType = 'Safari';
+    } else if (userAgent.includes('Edg')) {
+        browserType = 'Microsoft Edge';
+    } else if (userAgent.includes('Trident') || userAgent.includes('MSIE')) {
+        browserType = 'Internet Explorer';
+    } else {
+        browserType = 'unknown browser';
+    }
+
+    return browserType;
+}
+
+if (userBrowser() === 'unknown browser') {
+    // don't add anything
+} else {
+    console.log(`%cyou're visiting taskly on ${userBrowser()}`, 'font-family: Lato, Helvetica, sans-serif;');
+}
+console.warn('Taskly Security: Only input code into the console that you fully understand. The console can be used to tamper with and gain unauthorized access to your computer.');
+
+let locality;
+let temperature;
+
+if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(async (position) => {
+        const userLatitude = position.coords.latitude;
+        const userLongitude = position.coords.longitude;
+        getLocality(userLatitude, userLongitude);
+        await getTempForCoords(userLatitude, userLongitude);
+    });
+}
+
+function getLocality(latitude, longitude) {
+    const openStreetMapAPI = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&addressdetails=1&accept-language=en`;
+
+    fetch(openStreetMapAPI).then((response) => response.json()).then((data) => {
+        let city = data.address.village || data.address.town || data.address.city || data.address.municipality;
+        let administrativeRegion = data.address.state;
+        const stateArray = states.indexOf(administrativeRegion);
+        if (stateArray >= 0 && stateArray <= 49) {
+            administrativeRegion = stateAbbreviations[stateArray];
+        }
+        locality = `${city}, ${administrativeRegion}`;
+        if (administrativeRegion === undefined) {
+            locality = `${city}, ${data.address.country}`;
+        }
+
+    }).catch((error) => {
+        console.error('Issue with OpenStreetMap API.', error);
+        locality = undefined;
+    });
+}
+
+async function getTempForCoords(latitude, longitude) {
+    try {
+        const response = await fetch(`https://api.weather.gov/points/${latitude},${longitude}`);
+
+        if (!response.ok) {
+            throw new Error(`Issue with NWS API. ${response.status}`);
+        }
+
+        const data = await response.json();
+        const forecastURL = data.properties.forecastHourly;
+        const forecastResponse = await fetch(forecastURL);
+
+        if (!forecastResponse.ok) {
+            throw new Error(`Error with NWS API. ${forecastResponse.status}`);
+        }
+
+        const forecastData = await forecastResponse.json();
+
+        const currentTemp = forecastData.properties.periods[0].temperature;
+        const unit = forecastData.properties.periods[0].temperatureUnit;
+        const weatherDescription = forecastData.properties.periods[0].shortForecast;
+
+        temperature = `${currentTemp}º${unit} & ${weatherDescription}`;
+    } catch (error) {
+        console.error(`${error.message}`);
+    }
+}
+
 const quoteText = document.getElementById('inspirationalQuote');
 const quoteCheckbox = document.getElementById('quoteToggle');
 quoteText.textContent = quotes[Math.floor(Math.random() * 10)];
@@ -68,12 +266,22 @@ function getTime() {
 
     if (timeZoneSelector.checked) {
         [timeZoneCountry, timeZoneCity] = timeZone.split('/');
-         [timeZoneCityFirst, timeZoneCitySecond] = timeZoneCity.split('_');
+        [timeZoneCityFirst, timeZoneCitySecond] = timeZoneCity.split('_');
 
-        if (timeZoneCitySecond !== undefined) {
-            timeZoneInText.textContent = `${timeZoneCityFirst} ${timeZoneCitySecond}`;
-        } else if (timeZoneCitySecond === undefined) {
-            timeZoneInText.textContent = `${timeZoneCityFirst}`;
+        if (locality === undefined) {
+            if (timeZoneCitySecond !== undefined) {
+                timeZoneInText.textContent = `${timeZoneCityFirst} ${timeZoneCitySecond}`;
+            } else if (timeZoneCitySecond === undefined) {
+                timeZoneInText.textContent = `${timeZoneCityFirst}`;
+            }
+        } else {
+            timeZoneInText.textContent = locality;
+        }
+
+        if (temperature === undefined) {
+
+        } else {
+            timeZoneInText.textContent += ` | ${temperature}`;
         }
 
     } else {
@@ -160,6 +368,7 @@ function getTime() {
         dateInText.style.color = selectedColor;
         timeMessage.style.color = selectedColor;
         quoteText.style.color = selectedColor;
+        document.getElementById('UTCPresenter').style.color = selectedColor;
     } else if (selectedColor === 'custom') {
         customColorContainer.style.display = 'flex';
         timeInText.style.color = colorPicker;
@@ -167,6 +376,7 @@ function getTime() {
         dateInText.style.color = colorPicker;
         timeMessage.style.color = colorPicker;
         quoteText.style.color = colorPicker;
+        document.getElementById('UTCPresenter').style.color = colorPicker;
     }
 }
 
@@ -476,34 +686,76 @@ let taskList = JSON.parse(localStorage.getItem("taskList")) || [];
 const addTaskInput = document.getElementById('addTask');
 const taskCompleteConfirmation = document.getElementById('taskCompleteConfirmation');
 
-function refreshTaskList() {
+function refreshTaskList(addingATask) {
     document.getElementById('taskList').innerHTML = '';
-    if (addTaskInput.value !== '') {
+    if (addTaskInput.value !== '' && addingATask === true) {
         taskList.push(addTaskInput.value);
     }
+
+    if (taskList.length > 0) {
+        document.getElementById('taskSearchContainer').style.display = 'flex';
+    } else {
+        document.getElementById('taskSearchContainer').style.display = 'none';
+    }
+
     for (let i = 0; i < taskList.length; i++) {
         document.getElementById('taskList').innerHTML += `<div  id="task${i}" class="taskListItem" onclick="removeTaskItem(${i})"><img style="padding: 0 5px;" src="radio-button-unchecked.png" width="20" height="20"><p id="taskListText${i}"></p></div>`;
         document.getElementById(`taskListText${i}`).textContent = taskList[i];
     }
     localStorage.setItem('taskList', JSON.stringify(taskList));
+    refreshProgressBar();
+    refreshCompletedTasks();
+    if (removedTasks.length === 0) {
+        document.getElementById('removedTaskSearch').style.display = 'none';
+    } else {
+        document.getElementById('removedTaskSearch').style.display = 'flex';
+    }
+}
+
+function refreshCompletedTasks() {
+    document.getElementById('completedTaskList').innerHTML = '';
+    if (removedTasks.length > 0) {
+        document.getElementById('completedTaskHeader').textContent = 'completed tasks';
+        for (let i = 0; i < removedTasks.length; i++) {
+            document.getElementById('completedTaskList').innerHTML += `<div id="completedTask${i}" class="removedTaskItem" onclick="restoreTask(${i})"><img style="padding: 0 5px;" src="radio-button-checked.png" width="20" height="20"><p id="completedTaskText${i}"></p></div>`;
+            document.getElementById(`completedTaskText${i}`).textContent = removedTasks[i];
+        }
+    } else {
+        document.getElementById('completedTaskHeader').textContent = '';
+    }
+    localStorage.setItem('removedTasks', JSON.stringify(removedTasks));
+}
+
+function restoreTask(removedNum) {
+    taskList.push(removedTasks[removedNum])
+    removedTasks.splice(removedNum, 1);
+    refreshTaskList();
+    runCompletedTaskSearch();
 }
 
 addTaskInput.addEventListener('keydown', function(event) {
     if (event.key === 'Enter') {
-        refreshTaskList();
+        refreshTaskList(true);
         addTaskInput.value = '';
     }
 });
 
+let taskListTotal = taskList.length;
+
 function buttonSelectForTaskList() {
-    refreshTaskList();
+    refreshTaskList(true);
+    taskListTotal += 1;
     addTaskInput.value = '';
 }
 
+let removedTasks = JSON.parse(localStorage.getItem('removedTasks')) || [];
+
 function removeTaskItem(itemNumber) {
     document.getElementById(`task${itemNumber}`).remove();
+    removedTasks.push(taskList[itemNumber]);
     taskList.splice(itemNumber, 1);
     localStorage.setItem('taskList', JSON.stringify(taskList));
+    localStorage.setItem('removedTasks', JSON.stringify(taskList));
     taskCompleteConfirmation.currentTime = 0;
     taskCompleteConfirmation.play();
     refreshTaskList();
@@ -511,19 +763,26 @@ function removeTaskItem(itemNumber) {
 }
 
 function clearAllTasks() {
-    if (taskList.length > 0) {
+    if (taskList.length > 0 || removedTasks.length > 0) {
         document.getElementById('taskList').innerHTML = '';
         taskList = [];
+        removedTasks = [];
         localStorage.setItem('taskList', JSON.stringify(taskList));
+        localStorage.setItem('removedTasks', JSON.stringify(removedTasks));
         taskCompleteConfirmation.currentTime = 0;
         taskCompleteConfirmation.play();
         refreshTaskList();
+        refreshProgressBar();
+        document.getElementById('noTasksAlert').style.color = 'green';
+        document.getElementById('noTasksAlert').textContent = 'all pending and completed tasks have been cleared.';
+        setTimeout(clearNoTasks, 3000);
     } else {
         noTasks();
     }
 }
 
 function noTasks() {
+    document.getElementById('noTasksAlert').style.color = 'red';
     document.getElementById('noTasksAlert').textContent = 'there are no tasks to clear.'
     setTimeout(clearNoTasks, 3000);
 }
@@ -551,7 +810,7 @@ function fullscreenToggle() {
     } else if (fullscreenStatus === true) {
         document.exitFullscreen().then(() => {
             console.log('Fullscreen deactivated through Taskly request.');
-            fullscreenButton.textContent = 'enter full screen';
+            fullscreenButton.textContent = 'full screen';
             fullscreenStatus = false;
         }).catch((error) => {
             console.log('Issue exiting fullscreen.');
@@ -562,10 +821,10 @@ function fullscreenToggle() {
 
 document.addEventListener("fullscreenchange", () => {
     if (document.fullscreenElement) {
-        fullscreenButton.textContent = 'exit full screen';
+        fullscreenButton.textContent = 'exit';
         fullscreenStatus = true;
     } else {
-        fullscreenButton.textContent = 'enter full screen';
+        fullscreenButton.textContent = 'fullscreen';
         fullscreenStatus = false;
     }
 });
@@ -577,9 +836,9 @@ function openPointsBoxes() {
     document.getElementById('pointsModeInputs').innerHTML = '';
     for (let i = 0; i < amtOfAssignments.value; i++) {
         document.getElementById('pointsModeInputs').innerHTML += `
-        <hr><label for="assignment${i}Points">points earned on assignment ${i+1}:</label>
+        <hr><label for="assignment${i}Points">points earned on assignment ${i+1}: </label>
         <input type="number" id="assignment${i}Points"><br><br>
-        <label for="assignment${i}Weight">total points for assignment ${i+1}:</label>
+        <label for="assignment${i}Weight">total points for assignment ${i+1}: </label>
         <input type="number" id="assignment${i}Weight"><br>`;
     }
 }
@@ -673,16 +932,29 @@ function approveMusic() {
     musicPlayer.src = 'https://embed.music.apple.com/us/playlist/top-100-global/pl.d25f5d1181894928af76c85c967f8f31';
 }
 
+let linkSecurity;
+let linkDomain;
+let currentLink;
+
 document.addEventListener('DOMContentLoaded', function () {
     const externalLinks = document.querySelectorAll('a');
+    let url;
     externalLinks.forEach(link => {
         link.addEventListener('click', function (event) {
-            const url = link.href;
+            url = link.href;
             if (!url.includes(window.location.hostname)) {
-                const confirmLeave = confirm('you are about to visit a website that is not affiliated with taskly. taskly cannot guarantee the security or privacy of external websites. do you wish to continue?');
-                if (!confirmLeave) {
-                    event.preventDefault();
-                }
+                event.preventDefault();
+                [linkSecurity, linkDomain] = url.split('://');
+                const baseDomain = linkDomain.split('/');
+                document.getElementById('mainPageContent').style.display = 'none';
+                document.getElementById('externalLinkWarning').style.display = 'block';
+                document.getElementById('personalizedLinkWarning').innerHTML = `a taskly widget is attempting to open an external website hosted at <a href="${url}" class="externalLink" target="_blank">${baseDomain[0]}</a>. are you sure you want to continue?`;
+                currentLink = url;
+                document.getElementById('declineExternalLink').addEventListener('click', () => {
+                    document.getElementById('mainPageContent').style.display = 'block';
+                    document.getElementById('externalLinkWarning').style.display = 'none';
+                    document.getElementById('personalizedLinkWarning').textContent = `a taskly widget is attempting to open an external website hosted at . are you sure you want to continue?`;
+                });
             }
         });
     });
@@ -721,4 +993,397 @@ function runTaskSearch() {
             task.classList.add('hiddenTaskFromSearch');
         }
     });
+}
+
+function clearGradeCalculator() {
+    document.getElementById('finalGrade').textContent = '';
+    document.getElementById('amtOfGraded').value = '';
+    document.getElementById('className').value = '';
+    finalGrade = undefined;
+    openPointsBoxes();
+}
+
+function gradeToQuickNotes() {
+    if (finalGrade && !isNaN(finalGrade)) {
+        if (notes.value !== '') {
+            if (className.value !== '') {
+                notes.value += `\n\nGrade in ${className.value}: ${finalGrade}%`;
+            } else {
+                notes.value += `\n\nUnnamed grade: ${finalGrade}%`;
+            }
+        } else {
+            if (className.value !== '') {
+                notes.value += `Grade in ${className.value}: ${finalGrade}%`;
+            } else {
+                notes.value += `Unnamed grade: ${finalGrade}%`;
+            }
+        }
+
+        clearGradeCalculator();
+
+        document.getElementById('logConfirmation').style.color = 'green';
+        document.getElementById('logConfirmation').textContent = 'your grade was successfully logged to quick notes!';
+    } else {
+        document.getElementById('logConfirmation').style.color = 'red';
+        document.getElementById('logConfirmation').textContent = 'there is no grade to log. make sure to calculate a grade before you try to log it.';
+    }
+
+    setTimeout(() => {
+        document.getElementById('logConfirmation').textContent = '';
+    }, 3000);
+}
+
+function refreshProgressBar() {
+    const totalTasks = removedTasks.length + taskList.length;
+    const completedPercentage = removedTasks.length / totalTasks;
+    const formattedPercentage = completedPercentage * 100
+    if (isNaN(completedPercentage)) {
+        document.getElementById('noProgressError').style.display = 'block';
+        document.getElementById('progressPercentage').style.display = 'none';
+        document.getElementById('progressLineContainer').style.display = 'none';
+        localStorage.setItem('removedTasks', JSON.stringify(removedTasks));
+        document.getElementById('progressStatsContainer').style.display = 'none';
+        document.getElementById('pendingTaskInformation').innerHTML = '';
+        document.getElementById('completedTasksInformation').innerHTML = '';
+        document.getElementById('estimatedTimeContainer').style.display = 'none';
+        document.getElementById('estimatedTime').innerHTML = '';
+        localStorage.setItem('totalTasks', JSON.stringify(totalTasks));
+    } else {
+        document.getElementById('noProgressError').style.display = 'none';
+        document.getElementById('progressPercentage').style.display = 'block';
+        document.getElementById('progressLineContainer').style.display = 'flex';
+        document.getElementById('progressPercentage').textContent = `${Math.round(formattedPercentage)}%`;
+        document.getElementById('completeLine').style.width = `${formattedPercentage}%`;
+        document.getElementById('pendingLine').style.width = `${100 - formattedPercentage}%`;
+        localStorage.setItem('totalTasks', JSON.stringify(totalTasks));
+        localStorage.setItem('removedTasks', JSON.stringify(removedTasks));
+        document.getElementById('progressStatsContainer').style.display = 'flex';
+        if (taskList.length === 1) {
+            document.getElementById('pendingTaskInformation').innerHTML = `<b>${taskList.length}</b> task is incomplete of <b>${totalTasks}</b> total.<br><b>${(100 - (completedPercentage * 100)).toFixed(2)}%</b> are incomplete.`;
+        } else {
+            document.getElementById('pendingTaskInformation').innerHTML = `<b>${taskList.length}</b> tasks are incomplete of <b>${totalTasks}</b> total.<br><b>${(100 - (completedPercentage * 100)).toFixed(2)}%</b> are incomplete.`;
+        }
+        if (removedTasks.length === 1) {
+            document.getElementById('completedTasksInformation').innerHTML = `<b>${removedTasks.length}</b> task is complete of <b>${totalTasks}</b> total.<br><b>${(completedPercentage * 100).toFixed(2)}%</b> are complete.`;
+        } else {
+            document.getElementById('completedTasksInformation').innerHTML = `<b>${removedTasks.length}</b> tasks are complete of <b>${totalTasks}</b> total.<br><b>${(completedPercentage * 100).toFixed(2)}%</b> are complete.`;
+        }
+        const taskTimeRemaining = () => {
+            const totalTasks = taskList.length;
+            const totalMinutes = totalTasks * 15;
+            const differenceMinutes = Math.floor(totalMinutes / 60) * 60;
+            const formattedMinutes = totalMinutes - differenceMinutes;
+            const formattedHours = differenceMinutes / 60;
+            if (formattedHours === 0 && formattedMinutes === 0) {
+                return 'great job, you finished all your tasks! go do something fun.'
+            } else {
+                if (formattedHours === 1) {
+                    if (formattedMinutes === 1) {
+                        return `if each task takes an average of 15 minutes to complete, you will finish your task list in <b>${formattedHours} hour</b> and <b>${formattedMinutes} minute</b>.`;
+                    } else {
+                        return `if each task takes an average of 15 minutes to complete, you will finish your task list in <b>${formattedHours} hour</b> and <b>${formattedMinutes} minutes</b>.`;
+                    }
+                } else {
+                    if (formattedMinutes === 1) {
+                        return `if each task takes an average of 15 minutes to complete, you will finish your task list in <b>${formattedHours} hours</b> and <b>${formattedMinutes} minute</b>.`;
+                    } else {
+                        return `if each task takes an average of 15 minutes to complete, you will finish your task list in <b>${formattedHours} hours</b> and <b>${formattedMinutes} minutes</b>.`;
+                    }
+                }
+            }
+        }
+        document.getElementById('estimatedTimeContainer').style.display = 'block';
+        document.getElementById('estimatedTime').innerHTML = taskTimeRemaining();
+    }
+}
+
+const completedTaskSearch = document.getElementById('completedTaskSearch');
+
+completedTaskSearch.addEventListener('input', () => {
+    const removedTasks = document.querySelectorAll('.removedTaskItem');
+    const removedTaskSearchText = completedTaskSearch.value.toLowerCase();
+
+    removedTasks.forEach(removedTask => {
+        const removedTaskText = removedTask.textContent.toLowerCase();
+        if (removedTaskText.includes(removedTaskSearchText)) {
+            removedTask.classList.remove('hiddenTaskFromSearch');
+        } else {
+            removedTask.classList.add('hiddenTaskFromSearch');
+        }
+    });
+});
+
+function runCompletedTaskSearch() {
+    const removedTasks = document.querySelectorAll('.removedTaskItem');
+    const removedTaskSearchText = completedTaskSearch.value.toLowerCase();
+
+    removedTasks.forEach(removedTask => {
+        const removedTaskText = removedTask.textContent.toLowerCase();
+        if (removedTaskText.includes(removedTaskSearchText)) {
+            removedTask.classList.remove('hiddenTaskFromSearch');
+        } else {
+            removedTask.classList.add('hiddenTaskFromSearch');
+        }
+    });
+}
+
+// NYTimes API
+let titles;
+let storyUrls;
+let abstracts;
+let imageUrls;
+let loadedConf;
+
+async function fetchNYTimesStories() {
+    try {
+        const response = await fetch('https://taskly.fieldstoncalculator.com:4000/top-stories');
+
+        if (!response.ok) {
+            throw new Error(`Error communicating with the Taskly server. ${response.status}`);
+        }
+
+        const data = await response.json();
+        titles = data.titles;
+        storyUrls = data.storyUrls;
+        abstracts = data.abstracts;
+        imageUrls = data.imageUrls;
+        loadedConf = true;
+    } catch (error) {
+        console.error('Error with NYTimes API: ', error);
+    }
+}
+
+async function displayTopStories() {
+    await fetchNYTimesStories();
+
+    if (!titles || !storyUrls || !abstracts || !imageUrls) {
+        console.error('NYTimes data was not received properly from the Taskly server.');
+        return;
+    }
+
+    const container = document.getElementById('topStoriesText');
+    container.innerHTML = '';
+    let storyCount = 0;
+    for (let i = 0; i < titles.length; i++) {
+        let time = new Date();
+        const storyElement = document.createElement('div');
+        storyElement.classList.add('newsStory');
+        storyElement.innerHTML = `
+        <hr>
+        <h4><a class="storyHeadline" id="story${storyCount}" href="${storyUrls[i]}" target="_blank">${titles[i]}</a></h4>
+        <p>${abstracts[i]}</p>
+        <img src="${imageUrls[i]}" alt="${titles[i]}" style="max-width: 100%; height: auto;">
+        <div style="display: flex;">
+            <p style="text-align: left;">© ${time.getFullYear()} The New York Times Company.</p>
+            <p style="margin-left: auto;">${storyCount + 1} of ${titles.length}.</p>
+        </div>`;
+        container.appendChild(storyElement);
+        storyCount += 1;
+    }
+
+    let storyLinkSecurity;
+    let storyLinkDomain;
+    for (let i = 0; i <= storyCount; i++) {
+        document.getElementById(`story${i}`).addEventListener('click', function (event) {
+            let url = document.getElementById(`story${i}`).href;
+            if (!url.includes(window.location.hostname)) {
+                event.preventDefault();
+                [storyLinkSecurity, storyLinkDomain] = url.split('://');
+                const baseDomain = storyLinkDomain.split('/');
+                document.getElementById('mainPageContent').style.display = 'none';
+                document.getElementById('externalLinkWarning').style.display = 'block';
+                document.getElementById('personalizedLinkWarning').innerHTML = `a taskly widget is attempting to open an external website hosted at <a href="${url}" class="externalLink" target="_blank">${baseDomain[0]}</a>. are you sure you want to continue?`;
+                currentLink = url;
+                document.getElementById('declineExternalLink').addEventListener('click', () => {
+                    document.getElementById('mainPageContent').style.display = 'block';
+                    document.getElementById('externalLinkWarning').style.display = 'none';
+                    document.getElementById('personalizedLinkWarning').textContent = `a taskly widget is attempting to open an external website hosted at . are you sure you want to continue?`;
+                });
+            }
+        });
+    }
+    // Search bar not working.
+    /*
+    const storySearch = document.getElementById('storySearch');
+    const newsStoriesList = document.querySelectorAll('.newsStory');
+
+    storySearch.addEventListener('input', () => {
+        newsStoriesList.forEach(story => {
+            const storyText = story.textContent;
+            if (storyText.includes(storySearch.value)) {
+                story.classList.remove('hiddenStoryFromSearch');
+            } else {
+                story.classList.add('hiddenStoryFromSearch');
+            }
+        });
+    }); */
+}
+
+function authorizeStories() {
+    document.getElementById('newsWarning').style.display = 'none';
+    displayTopStories();
+}
+
+function denyStories() {
+    document.getElementById('newsWarningText').textContent = 'this taskly widget was blocked from loading external information.';
+    document.getElementById('allowNewsAnyway').style.display = 'block';
+    document.getElementById('allowNews').style.display = 'none';
+    document.getElementById('blockNews').style.display = 'none';
+}
+
+function openLink() {
+    document.getElementById('mainPageContent').style.display = 'block';
+    document.getElementById('externalLinkWarning').style.display = 'none';
+    document.getElementById('personalizedLinkWarning').textContent = `a taskly widget is attempting to open an external website hosted at . are you sure you want to continue?`;
+    window.open(currentLink, '_blank');
+}
+
+function openAccountsCenter() {
+    document.getElementById('popupShadow').style.display = 'block';
+    document.getElementById('accountsCenter').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    document.title = 'accounts center | taskly';
+}
+
+document.addEventListener('click', (event) => {
+    if (document.getElementById('popupShadow').contains(event.target) && !event.target.contains(document.getElementById('accountsButton'))) {
+        document.getElementById('popupShadow').style.display = 'none';
+        document.getElementById('accountsCenter').style.display = 'none';
+        document.body.style.overflow = 'visible';
+        document.title = 'taskly';
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        if (document.getElementById('accountsCenter').style.display === 'block') {
+            document.getElementById('popupShadow').style.display = 'none';
+            document.getElementById('accountsCenter').style.display = 'none';
+            document.body.style.overflow = 'visible';
+            document.title = 'taskly';
+        }
+    }
+});
+
+function switchToSignup() {
+    document.getElementById('signUp').style.display = 'block';
+    document.getElementById('signIn').style.display = 'none';
+}
+
+function switchToSignIn() {
+    document.getElementById('signUp').style.display = 'none';
+    document.getElementById('signIn').style.display = 'block';
+}
+
+document.getElementById('signInForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const username = document.getElementById('userName').value;
+    const password = document.getElementById('password').value;
+
+    const response = await fetch('https://www.tasklyproductivity.com:5000/login', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({username, password})
+    });
+    if (response.ok) {
+        localStorage.setItem('token', response.token);
+    }
+});
+
+document.getElementById('taskLengthHours').addEventListener('input', () => {
+    if (document.getElementById('taskLengthHours').value < 0) {
+        document.getElementById('taskLengthHours').value = 0;
+    }
+});
+
+document.getElementById('taskLengthMinutes').addEventListener('input', () => {
+    if (document.getElementById('taskLengthMinutes').value > 59) {
+        document.getElementById('taskLengthMinutes').value = 59;
+    }
+
+    if (document.getElementById('taskLengthMinutes').value < 0) {
+        document.getElementById('taskLengthMinutes').value = 0
+    }
+});
+
+document.getElementById('popupShadow').addEventListener('click', () => {
+    document.getElementById('taskSettings').style.display = 'none';
+    document.body.overflow = 'visible';
+    document.getElementById('popupShadow').style.display = 'none';
+});
+
+function openTaskSettings() {
+    document.getElementById('taskSettings').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    document.getElementById('popupShadow').style.display = 'block';
+}
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        document.getElementById('taskSettings').style.display = 'none';
+        document.body.overflow = 'visible';
+        document.getElementById('popupShadow').style.display = 'none';
+    }
+});
+
+// Working on reminders:
+
+let deadlines = []
+
+function taskSettingsSet() {
+    const taskDeadline = document.getElementById('taskDateTime')
+    if (taskDeadline.value) {
+        const taskDeadlineMilliseconds = () => {
+            let deadlineDateObject = new Date(taskDeadline.value);
+            let now = Date.now;
+            return deadlineDateObject.getTime - now;
+        }
+        setReminderInterval(addTaskInput, taskDeadlineMilliseconds());
+    }
+}
+
+function setReminderInterval(reminderName, datetime) {
+    taskList.forEach(task, () => {
+        if (task === reminderName) {
+
+        }
+    })
+}
+
+let pageIsScrolled = false;
+
+document.addEventListener('scroll', () => {
+    if (window.scrollY > 0) {
+        document.getElementById('header').style.boxShadow = '0 4px 8px rgba(0, 0, 0, 0.2)';
+        document.getElementById('header').style.width = '80%';
+        document.getElementById('header').style.margin = '10px 10%';
+        document.getElementById('header').style.borderRadius = '10px';
+        document.getElementById('header').style.border = '1px solid black';
+        pageIsScrolled = true;
+    } else {
+        document.getElementById('header').style.boxShadow = 'none';
+        document.getElementById('header').style.width = '100%';
+        document.getElementById('header').style.margin = '0';
+        document.getElementById('header').style.borderRadius = '0';
+        document.getElementById('header').style.border = 'none';
+        document.getElementById('header').style.borderBottom = '1px solid black';
+        document.getElementById('header').classList.remove('headerHovered');
+        pageIsScrolled = false;
+    }
+});
+
+document.addEventListener('mousemove', (event) => {
+    if (pageIsScrolled === true) {
+        if (document.getElementById('header').contains(event.target)) {
+            document.getElementById('header').classList.add('headerHovered');
+        } else {
+            document.getElementById('header').classList.remove('headerHovered');
+        }
+    }
+});
+
+function backToTop() {
+    pageIsScrolled = false;
+    document.getElementById('header').classList.remove('headerHovered');
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }

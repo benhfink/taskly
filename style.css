@@ -2,6 +2,7 @@ body {
     font-family: 'Lato', 'Helvetica', sans-serif;
     margin: 0;
     padding: 0;
+    scroll-behavior: smooth;
 }
 
 .header {
@@ -12,7 +13,16 @@ body {
     padding: 5px;
     margin: 0;
     border-bottom: 1px solid black;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: white;
     user-select: none;
+    transition: box-shadow 0.3s ease, margin 0.3s ease, border-radius 0.3s ease, border 0.3s ease, width 0.3s ease, transform 0.3s ease;
+}
+
+.headerHovered {
+    transform: scale(1.05);
 }
 
 .header button {
@@ -254,24 +264,6 @@ body {
     background-color: gray;
 }
 
-/*#logoUpload button {
-    margin: 10px;
-    padding: 5px;
-    border: 1px solid black;
-    background-color: white;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-#logoUpload button:hover {
-    background-color: lightgray;
-}
-
-#logoUpload button:active {
-    background-color: gray;
-}*/
-
 #releaseNotesButton {
     font-size: 16px;
     padding: 10px;
@@ -416,7 +408,7 @@ body {
 }
 
 .taskManager button {
-    margin: 10px;
+    margin: 10px 0 10px 5px;
     padding: 5px;
     border: 1px solid black;
     background-color: white;
@@ -451,21 +443,67 @@ body {
 
 .taskListItem {
     display: flex;
-    text-align: center;
+    text-align: left;
     align-items: center;
-    justify-content: center;
-    margin-bottom: 0;
+    justify-content: left;
+    margin: 5px 0;
     cursor: pointer;
     user-select: none;
+    -webkit-user-select: none;
     overflow-wrap: anywhere;
+    padding: 0;
+    border: 1px solid black;
+    border-radius: 10px;
+    transition: padding 0.3s ease, box-shadow 0.3s ease, border 0.3s ease, margin 0.3s ease, transform 0.3s ease;
 }
 
 .taskListItem:hover {
     text-decoration: line-through;
+    padding: 5px;
+    border: 3px solid black;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.3);
+    margin: 15px 0;
 }
 
 .taskListItem:hover img {
     content: url("radio-button-checked.png");
+}
+
+.taskListItem:active {
+    transform: scale(0.95);
+}
+
+.removedTaskItem {
+    display: flex;
+    text-align: left;
+    align-items: center;
+    justify-content: left;
+    margin: 5px 0;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    border: 1px solid black;
+    padding: 0;
+    overflow-wrap: anywhere;
+    text-decoration: line-through;
+    border-radius: 10px;
+    transition: padding 0.3s ease, box-shadow 0.3s ease, border 0.3s ease, margin 0.3s ease, transform 0.3s ease;
+}
+
+.removedTaskItem:hover {
+    text-decoration: none;
+    padding: 5px;
+    border: 3px solid black;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.3);
+    margin: 15px 0;
+}
+
+.removedTaskItem:hover img {
+    content: url("radio-button-unchecked.png");
+}
+
+.removedTaskItem:active {
+    transform: scale(0.95);
 }
 
 .secondRow {
@@ -569,6 +607,7 @@ body {
     padding: 10px;
     height: 500px;
     resize: none;
+    border: 1px solid black;
     font-family: 'Lato', 'Helvetica', sans-serif;
     border-radius: 10px;
     outline: none;
@@ -796,6 +835,11 @@ button {
     border: none;
 }
 
+#completedTaskSearch {
+    width: 100%;
+    border: none;
+}
+
 button {
     font-family: 'Lato', 'Helvetica', sans-serif;
 }
@@ -842,4 +886,342 @@ input {
 
 #UTCPresenter {
     margin: 0;
+}
+
+#externalLinkWarning {
+    width: 75%;
+    padding: 10px;
+    margin:  10px auto;
+    border: 1px solid black;
+    border-radius: 10px;
+    text-align: center;
+    display: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: default;
+    /* position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); */
+    transition: box-shadow 0.3s ease;
+}
+
+#externalLinkWarning:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#externalLinkWarning button {
+    margin: 10px;
+    border: 1px solid black;
+    padding: 5px;
+    background-color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#externalLinkWarning button:hover {
+    background-color: lightgray;
+}
+
+#externalLinkWarning button:active {
+    background-color: gray;
+}
+
+.progressContainer {
+    margin: 5px;
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 10px;
+    width: 50%;
+    text-align: center;
+    transition: box-shadow 0.3s ease;
+}
+
+.progressContainer:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#progressBar {
+    margin: 0 auto;
+}
+
+.topStories {
+    padding: 10px;
+    margin: 5px;
+    border: 1px solid black;
+    border-radius: 10px;
+    width: 50%;
+    text-align: center;
+    transition: box-shadow 0.3s ease;
+}
+
+.topStories:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.fifthRow {
+    display: flex;
+}
+
+.storyHeadline {
+    text-decoration: none;
+    color: black;
+}
+
+.storyHeadline:hover {
+    color: gray;
+}
+
+.storyHeadline:active {
+    color: lightgray;
+}
+
+.nyTimesAcknowledgment {
+    display: flex;
+    text-align: center;
+    margin: 0 auto;
+    justify-content: center;
+    align-items: center;
+}
+
+.nyTimesAcknowledgment p {
+    margin: 0;
+}
+
+.nyTimesAcknowledgment img {
+    margin: 0 5px;
+    transform: translateY(4px);
+}
+
+.securityWarning button {
+    margin: 10px;
+    padding: 5px;
+    background-color: white;
+    border: 1px solid black;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.securityWarning button:hover {
+    background-color: lightgray;
+}
+
+.securityWarning button:active {
+    background-color: gray;
+}
+
+#topStoriesText hr {
+    border-style: solid;
+    color: black;
+}
+
+.greyedOutButton {
+    margin: 10px;
+    padding: 5px;
+    background-color: white;
+    border: 1px solid gray;
+    border-radius: 10px;
+    color: gray;
+    cursor: default;
+}
+
+.newsNavButton {
+    margin: 10px;
+    padding: 5px;
+    background-color: white;
+    border: 1px solid black;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.newsNavButton:hover {
+    background-color: lightgray;
+}
+
+.newsNavButton:active {
+    background-color: gray;
+}
+
+#storySearch {
+    width: 100%;
+    border: none;
+    outline: none;
+}
+
+.hiddenStoryFromSearch {
+    display: none;
+}
+
+#versionNotice {
+    margin: 0 0 0 auto;
+}
+
+#accountsCenter {
+    text-align: center;
+    padding: 10px;
+    display: none;
+    border: 1px solid black;
+    border-radius: 10px;
+    width: 50%;
+    position: fixed;
+    top: 15%;
+    left: 25%;
+    right: 25%;
+    background-color: white;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: default;
+    transition: box-shadow 0.3s ease;
+}
+
+#accountsCenter:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#accountsCenter input {
+    padding: 5px;
+    margin: 5px;
+    border: 1px solid black;
+    outline: none;
+    border-radius: 10px;
+    width: 75%;
+    transition: border 0.2s ease;
+}
+
+#accountsCenter input:focus {
+    border: 3px solid black;
+}
+
+#accountsCenter button {
+    margin: 10px;
+    border: 1px solid black;
+    padding: 5px;
+    border-radius: 10px;
+    background-color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#accountsCenter button:hover {
+    background-color: lightgray;
+}
+
+#accountsCenter button:active {
+    background-color: gray;
+}
+
+#accountsCenter img {
+    margin: 10px;
+}
+
+#popupShadow {
+    position: fixed;
+    display: none;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.menuImageHeading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menuImageHeading img {
+    margin: 10px;
+}
+
+.menuImgHeadingSepLine {
+    border-left: 2px solid black;
+    height: 40px;
+}
+
+.switchLoginMethod {
+    cursor: pointer;
+}
+
+.switchLoginMethod:hover {
+    color: gray;
+}
+
+.switchLoginMethod:active {
+    color: lightgray;
+}
+
+#taskInput {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#taskSettings {
+    text-align: center;
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 10px;
+    position: fixed;
+    top: 15%;
+    left: 25%;
+    right: 25%;
+    width: 50%;
+    background-color: white;
+    display: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: default;
+    transition: box-shadow 0.3s ease;
+}
+
+#taskSettings:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#taskSettings input {
+    padding: 5px;
+    border: 1px solid black;
+    outline: none;
+    border-radius: 10px;
+    transition: border 0.2s ease;
+}
+
+#taskSettings input:focus {
+    border: 3px solid black;
+}
+
+#taskSettings button {
+    padding: 5px;
+    border: 1px solid black;
+    margin: 5px;
+    background-color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#taskSettings button:hover {
+    background-color: lightgray;
+}
+
+#taskSettings button:active {
+    background-color: gray;
+}
+
+#headerBackground {
+    height: 64px;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
 }

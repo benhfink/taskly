@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- source code copyright © 2025 taskly productivity, inc. all rights reserved. replication of this or any code involved in the operation and maintenance of the taskly application in any form is unlawful. -->
 <html lang="en">
     <head>
         <meta charset="UTF-8">
@@ -13,272 +14,410 @@
         <title>taskly</title>
     </head>
     <body>
-        <div class="header">
-            <p>taskly<sup>®</sup><i>beta</i></p>
-            <button>file</button>
-            <button>edit</button>
-            <button>account</button>
-            <button>settings</button>
-            <button>help</button>
-            <button id="fullscreenToggle" onclick="fullscreenToggle()">enter full screen</button>
-        </div>
-        <div id="legalDocsUpdateNotice">
-            <img src="info-icon.png" width="38.4" height="38.4">
-            <p>taskly's <a class="legalDocsLinks" href="https://taskly.fieldstoncalculator.com/privacy-policy">privacy policy</a> and <a class="legalDocsLinks" href="https://taskly.fieldstoncalculator.com/terms-of-service">terms of service</a> were updated on january 3, 2025. please take a moment to review the changes.</p>
-        </div>
-        <div id="betaNotice" class="betaNotice">
-            <img src="info-icon.png" width="38.4" height="38.4">
-            <p>taskly is currently in beta. some features may not work as expected. thanks for helping us make taskly better!<button id="releaseNotesButton" onclick="showIssues()">view release notes</button></p>
-            <button onclick="closeBetaMenu()"><img src="close-icon.png" alt="an X icon, used as a button to close a pop-up alert." width="38.4" height="38.4"></button>
-        </div>
-        <div id="releaseNotes">
-            <h2>release notes</h2>
-            <p>taskly 0.5.3 (current release)</p>
-            <ul>
-                <li>the time module has been slightly cleaned up and simplified.</li>
-                <li>a bug was fixed where task text was not wrapping properly if it was one long word.</li>
-                <li>as we prepare to launch our google-integrated services, we are releasing a privacy policy and terms of service, as required by the google api.</li>
-                <li>a search bar has been added to search through tasks.</li>
-                <li>a bug was fixed where notification permission was not requested when loading an alarm, leading to decreased functionality.</li>
-                <li>the quick notes widget has been configured to autosave rather than show a "do you want to leave" message on closing the tab because the message was showing very often.</li>
-            </ul>
-            <p>taskly 0.5.2</p>
-            <ul>
-                <li>the lato font now loads on webkit browsers running taskly.</li>
-            </ul>
-            <p>taskly 0.5.1</p>
-            <ul>
-                <li>music and quick links widgets added.</li>
-                <li>load button added to quick notes.</li>
-            </ul>
-            <p>taskly 0.5</p>
-            <ul>
-                <li>taskly features are now fully functional on webkit browsers! we are working on getting the lato font working on webkit but helvetica is being used as a placeholder for now.</li>
-                <li>quick notes and a grade calculator have been added. please report any issues with either one through the feedback form.</li>
-                <li>we are still working on the taskly mobile website. taskly is only partially functional on mobile. timers and alarms do not work. additionally, it does not render properly on smaller devices.</li>
-                <li>because of browser features that force some websites to go idle when the tab is not selected, some timers and alarms may be inaccurate. we are investigating this issue and will have a fix soon.</li>
-                <li>we fixed issues that allowed null alarms and timers to be created.</li>
-                <li>please use the feedback form to report any other issues!</li>
-            </ul>
-            <p>taskly 0.4 </p>
-            <ul>
-                <li>many taskly features are still unavailable or glitchy on webkit-based browsers. however, many improvements have been made and will keep coming in future updates. we will have taskly running on webkit-based browsers smoothly by the first stable update.</li>
-                <li>task lists are now available on taskly. the client that manages task lists is generally stable and list items are saved to the browser's local storage.</li>
-                <li>because of browser features that force some websites to go idle when the tab is not selected, some timers and alarms may be inaccurate. we are investigating this issue and will have a fix soon.</li>
-                <li>many javascript features of taskly simply do not work on mobile devices. we are working to correct this but please note that taskly is still not reliable and does not render properly on mobile devices. we are working on a mobile version that the taskly website would automatically redirect to on mobile devices.</li>
+        <div id="mainPageContent">
+            <div id="headerBackground"></div>
+            <div id="header" class="header">
+                <img src="taskly_modern_logo.png" height="53" width="172" onclick="backToTop();">
+                <button id="accountsButton" onclick="openAccountsCenter()">account</button>
+                <button>settings</button>
+                <button id="fullscreenToggle" onclick="fullscreenToggle()">fullscreen</button>
+            </div>
+            <!-- <div id="legalDocsUpdateNotice">
+                <img src="info-icon.png" width="38.4" height="38.4">
+                <p>taskly's <a class="legalDocsLinks" href="https://taskly.fieldstoncalculator.com/privacy-policy">privacy policy</a> and <a class="legalDocsLinks" href="https://taskly.fieldstoncalculator.com/terms-of-service">terms of service</a> were updated on [date]. please take a moment to review the changes.</p>
+            </div> -->
+            <div id="betaNotice" class="betaNotice">
+                <img src="info-icon.png" width="38.4" height="38.4">
+                <p>taskly is currently in beta. some features may not work as expected. thanks for helping us make taskly better!<button id="releaseNotesButton" onclick="showIssues()">view release notes</button></p>
+                <button onclick="closeBetaMenu()"><img src="close-icon.png" alt="an X icon, used as a button to close a pop-up alert." width="38.4" height="38.4"></button>
+            </div>
+            <div id="releaseNotes">
+                <h2>release notes</h2>
+                <p>taskly 0.6 (current relese)</p>
                 <ul>
-                    <li>note: we have identified the issue as an incompatibility with the notifications api on mobile devices. the problem will be resolved when taskly mobile is released.</li>
+                    <li>added a current news widget to stay updated with what's going on in the world.</li>
+                    <li>weather and location integration is now active. see the weather for your town right on the taskly website!</li>
+                    <li>the external link warning has been revamped to be more consistent with the taskly design language.</li>
+                    <li>a new progress bar widget allows you to track how you're doing on your tasks.</li>
+                    <li>general bug fixes</li>
+                    <li>coming next:</li>
+                    <ul>
+                        <li>pick how long you think each task will take you, so the progress bar replicates that time</li>
+                        <li>study timer for tasks</li>
+                        <li>new widget options</li>
+                        <li>design changes to site</li>
+                    </ul>
+                    <li><mark>IMPORTANT NOTICE</mark></li>
+                    <ul>
+                        <li>since the beginning, taskly has been hosted on github. however, the implementation of new, more advanced features require that taskly is moved to a private server. it will now operate under the tasklyEngine server-side system. we may experience temporary issues while we make the switch, so please stay with us and be patient!</li>
+                    </ul>
                 </ul>
-                <li>please use the feedback form to report any other issues!</li>
-            </ul>
-            <p>taskly 0.3</p>
-            <ul>
-                <li>many taskly features are still unavailable or glitchy on webkit-based browsers. however, many improvements have been made and will keep coming in future updates. we will have taskly running on webkit-based browsers smoothly by the first stable update.</li>
-                <li>alarms are now available on taskly. there are currently no known issues but if one is found please report it using the feedback form.</li>
-                <li>many javascript features of taskly simply do not work on mobile devices. we are working to correct this but please note that taskly is not reliable and does not render properly on mobile devices.</li>
-            </ul>
-            <p>taskly 0.2</p>
-            <ul>
-                <li>the preferred font for taskly's user interface is still not working on webkit-based browsers. we are working to fix this issue. however, we have made sure that fonts are consistent even when the #1 font is not available.</li>
-                <li>timers are now fully functional on taskly. timer names should be working but may show up as undefined; if they do, please contact us using the feedback form so that we can identify the issue.</li>
-                <li>taskly is a beta product and has not been optimized for mobile devices yet. therefore, there will be website rendering issues on some smaller mobile devices.</li>
-                <li>the taskly notification manager is being used to announce when timers have elapsed. we are working to make a popup menu on the website as well; this will be available in the very next release.</li>
-            </ul>
-            <p>taskly 0.1.3</p>
-            <ul>
-                <li>taskly is a google-integrated product, which is causing some issues on webkit-based browsers like safari with tasks such as loading google-based fonts and connecting to the google api. everything should have backups (such as fonts) but if not please report it using the feedback form. <b>PATCHED</b></li>
-                <li>taskly is a beta product and has not been optimized for mobile devices yet. therefore, there will be website rendering issues on some smaller mobile devices.</li>
-                <li>timers are extremely inconsistent on taskly and often don't work. they are not functional at the time.</li>
-                <li>there is an issue with the feedback form in which the form is submitted before all required fields have been filled out. this will be fixed in the next update. <b>PATCHED</b></li>
-            </ul>
-            <p>taskly 0.1.2</p>
-            <ul>
-                <li>taskly is a google-integrated product, which is causing some issues on webkit-based browsers like safari with tasks such as loading google-based fonts and connecting to the google api. everything should have backups (such as fonts) but if not please report it using the feedback form.</li>
-                <li>taskly is a beta product and has not been optimized for mobile devices yet. therefore, there will be website rendering issues on some smaller mobile devices.</li>
-                <li>timers are extremely inconsistent on taskly and often don't work. they will be fixed in the next update but are not functional at the time.</li>
-                <li>there is an issue with the feedback form in which the form is submitted before all required fields have been filled out. this will be fixed in the next update.</li>
-            </ul>
-        </div>
-        <div id="timerAlarmPopup">
-            <img src="alarm_alert.png" alt="an alarm bell symbol" height="96" width="96">
-            <h2 id="timerOrAlarm"></h2>
-            <button id="dismissNudge" onclick="closeTimerAlert()">dismiss nudge (15)</button>
-        </div>
-        <div id="timeModule" class="timeModule">
-            <h1 id="currentTime"></h1>
-            <p id="timeMessage"></p>
-            <p id="inspirationalQuote"></p>
-            <h2 id="timeZonePresenter" onclick="showUTC()"></h2>
-            <p id="UTCPresenter"></p>
-            <h2 id="currentDate"></h2>
-            <button id="timeSettingsToggle" onclick="togglePopup()">⏰ date and time settings</button>
-        </div>
-        <div id="dateSettings" class="dateSettings">
-            <label for="secondsToggle">toggle seconds</label>
-            <input type="checkbox" id="secondsToggle" name="secondsToggle">
-            <br>
-            <label for="militaryTime">toggle military time</label>
-            <input type="checkbox" id="militaryTime" name="militaryTime">
-            <br>
-            <label for="timeZoneToggle">toggle time zone identifier</label>
-            <input type="checkbox" id="timeZoneToggle" name="timeZoneToggle" checked>
-            <br>
-            <label for="messageToggle">toggle message</label>
-            <input type="checkbox" id="messageToggle" name="messageToggle" checked>
-            <br>
-            <label for="quoteToggle">toggle quotes</label>
-            <input type="checkbox" id="quoteToggle" name="quoteToggle" onclick="quoteToggle()" checked>
-            <br>
-            <label for="colorSelector">clock color</label>
-            <select id="colorSelector">
-                <option value="rgba(0, 0, 0)">black</option>
-                <option value="rgba(255, 255, 255)">white</option>
-                <option value="rgba(70, 70, 70)">gray</option>
-                <option value="rgba(255, 0, 0)">red</option>
-                <option value="rgba(255, 165, 0)">orange</option>
-                <option value="rgba(255, 255, 0)">yellow</option>
-                <option value="rgba(0, 255, 0)">green</option>
-                <option value="rgba(0, 0, 255)">blue</option>
-                <option value="rgba(128, 0, 128)">purple</option>
-                <option value="custom">custom</option>
-            </select>
-            <br>
-            <div id="customColors">
-                <input type="color" id="customColor" name="customColor">
+                <p>taskly 0.5.3</p>
+                <ul>
+                    <li>the time module has been slightly cleaned up and simplified.</li>
+                    <li>a bug was fixed where task text was not wrapping properly if it was one long word.</li>
+                    <li>as we prepare to launch our google-integrated services, we are releasing a privacy policy and terms of service, as required by the google api.</li>
+                    <li>a search bar has been added to search through tasks.</li>
+                    <li>a bug was fixed where notification permission was not requested when loading an alarm, leading to decreased functionality.</li>
+                    <li>the quick notes widget has been configured to autosave rather than show a "do you want to leave" message on closing the tab because the message was showing very often.</li>
+                </ul>
+                <p>taskly 0.5.2</p>
+                <ul>
+                    <li>the lato font now loads on webkit browsers running taskly.</li>
+                </ul>
+                <p>taskly 0.5.1</p>
+                <ul>
+                    <li>music and quick links widgets added.</li>
+                    <li>load button added to quick notes.</li>
+                </ul>
+                <p>taskly 0.5</p>
+                <ul>
+                    <li>taskly features are now fully functional on webkit browsers! we are working on getting the lato font working on webkit but helvetica is being used as a placeholder for now.</li>
+                    <li>quick notes and a grade calculator have been added. please report any issues with either one through the feedback form.</li>
+                    <li>we are still working on the taskly mobile website. taskly is only partially functional on mobile. timers and alarms do not work. additionally, it does not render properly on smaller devices.</li>
+                    <li>because of browser features that force some websites to go idle when the tab is not selected, some timers and alarms may be inaccurate. we are investigating this issue and will have a fix soon.</li>
+                    <li>we fixed issues that allowed null alarms and timers to be created.</li>
+                    <li>please use the feedback form to report any other issues!</li>
+                </ul>
+                <p>taskly 0.4 </p>
+                <ul>
+                    <li>many taskly features are still unavailable or glitchy on webkit-based browsers. however, many improvements have been made and will keep coming in future updates. we will have taskly running on webkit-based browsers smoothly by the first stable update.</li>
+                    <li>task lists are now available on taskly. the client that manages task lists is generally stable and list items are saved to the browser's local storage.</li>
+                    <li>because of browser features that force some websites to go idle when the tab is not selected, some timers and alarms may be inaccurate. we are investigating this issue and will have a fix soon.</li>
+                    <li>many javascript features of taskly simply do not work on mobile devices. we are working to correct this but please note that taskly is still not reliable and does not render properly on mobile devices. we are working on a mobile version that the taskly website would automatically redirect to on mobile devices.</li>
+                    <ul>
+                        <li>note: we have identified the issue as an incompatibility with the notifications api on mobile devices. the problem will be resolved when taskly mobile is released.</li>
+                    </ul>
+                    <li>please use the feedback form to report any other issues!</li>
+                </ul>
+                <p>taskly 0.3</p>
+                <ul>
+                    <li>many taskly features are still unavailable or glitchy on webkit-based browsers. however, many improvements have been made and will keep coming in future updates. we will have taskly running on webkit-based browsers smoothly by the first stable update.</li>
+                    <li>alarms are now available on taskly. there are currently no known issues but if one is found please report it using the feedback form.</li>
+                    <li>many javascript features of taskly simply do not work on mobile devices. we are working to correct this but please note that taskly is not reliable and does not render properly on mobile devices.</li>
+                </ul>
+                <p>taskly 0.2</p>
+                <ul>
+                    <li>the preferred font for taskly's user interface is still not working on webkit-based browsers. we are working to fix this issue. however, we have made sure that fonts are consistent even when the #1 font is not available.</li>
+                    <li>timers are now fully functional on taskly. timer names should be working but may show up as undefined; if they do, please contact us using the feedback form so that we can identify the issue.</li>
+                    <li>taskly is a beta product and has not been optimized for mobile devices yet. therefore, there will be website rendering issues on some smaller mobile devices.</li>
+                    <li>the taskly notification manager is being used to announce when timers have elapsed. we are working to make a popup menu on the website as well; this will be available in the very next release.</li>
+                </ul>
+                <p>taskly 0.1.3</p>
+                <ul>
+                    <li>taskly is a google-integrated product, which is causing some issues on webkit-based browsers like safari with tasks such as loading google-based fonts and connecting to the google api. everything should have backups (such as fonts) but if not please report it using the feedback form. <b>PATCHED</b></li>
+                    <li>taskly is a beta product and has not been optimized for mobile devices yet. therefore, there will be website rendering issues on some smaller mobile devices.</li>
+                    <li>timers are extremely inconsistent on taskly and often don't work. they are not functional at the time.</li>
+                    <li>there is an issue with the feedback form in which the form is submitted before all required fields have been filled out. this will be fixed in the next update. <b>PATCHED</b></li>
+                </ul>
+                <p>taskly 0.1.2</p>
+                <ul>
+                    <li>taskly is a google-integrated product, which is causing some issues on webkit-based browsers like safari with tasks such as loading google-based fonts and connecting to the google api. everything should have backups (such as fonts) but if not please report it using the feedback form.</li>
+                    <li>taskly is a beta product and has not been optimized for mobile devices yet. therefore, there will be website rendering issues on some smaller mobile devices.</li>
+                    <li>timers are extremely inconsistent on taskly and often don't work. they will be fixed in the next update but are not functional at the time.</li>
+                    <li>there is an issue with the feedback form in which the form is submitted before all required fields have been filled out. this will be fixed in the next update.</li>
+                </ul>
             </div>
-        </div>
-        <div class="mainArea">
-            <div id="taskManager" class="taskManager">
-                <h2>tasks</h2>
-                <p><i>all tasks are saved even if the browser tab is closed.</i></p>
-                <button onclick="clearAllTasks()">clear all</button><br>
-                <div class="taskSearch">
-                    <label for="taskSearch"><img src="search-icon.png" width="25" height="25"></label>
-                    <input type="text" id="taskSearch" placeholder="search tasks">
-                </div>
-                <p id="noTasksAlert"></p>
-                <audio id="taskCompleteConfirmation" src="task-complete-confirmation.mp3" preload="auto" style="display: none;"></audio>
-                <div id="taskList"></div>
-                <p id="content"></p>
-                <input type="text" id="addTask" placeholder="add a task...">
-                <button id="clearAllTasks" onclick="buttonSelectForTaskList()">add task</button>
+            <div id="timerAlarmPopup">
+                <img src="alarm_alert.png" alt="an alarm bell symbol" height="96" width="96">
+                <h2 id="timerOrAlarm"></h2>
+                <button id="dismissNudge" onclick="closeTimerAlert()">dismiss nudge (15)</button>
             </div>
-            <div id="gradeCalculator" class="gradeCalculator">
-                <h2>grade calculator</h2>
-                <input type="text" id="className" placeholder="class name">
-                <div id="pointsModeContainer">
-                    <label for="amtOfGraded">enter the amount of assignments you received grades for:</label>
-                    <input type="number" id="amtOfGraded">
-                    <div id="pointsModeInputs"></div>
-                    <button onclick="calculatePointsGrade()">calculate grade</button>
-                </div>
-                <p id="finalGrade"></p><hr>
-                <p>for a more in-depth grade calculator, use the <a class="externalLink" href="https://www.fieldstoncalculator.com/calculatorhomepage" target="_blank">fieldston grade calculator</a>.</p>
+            <div id="timeModule" class="timeModule">
+                <h1 id="currentTime"></h1>
+                <p id="timeMessage"></p>
+                <p id="inspirationalQuote"></p>
+                <h2 id="timeZonePresenter" onclick="showUTC()"></h2>
+                <p id="UTCPresenter"></p>
+                <h2 id="currentDate"></h2>
+                <button id="timeSettingsToggle" onclick="togglePopup()">⏰ date and time settings</button>
             </div>
-        </div>
-        <div class="secondRow">
-            <div class="timer">
-                <h2>timers</h2>
-                <div id="timerSetter">
-                    <input type="text" id="timerName" placeholder="timer name">
-                    <br>
-                    <input type="number" id="timerHours" placeholder="hours" min="0">
-                    :
-                    <input type="number" id="timerMinutes" placeholder="minutes" min="0" max="59">
-                    :
-                    <input type="number" id="timerSeconds" placeholder="seconds" min="0" max="59">
-                    <button onclick="setTimer()">create timer</button>
-                </div>
-                <div class="actualTimer">
-                    <p id="timerNameShown"></p>
-                    <p id="timerPresenter"></p>
-                    <button id="clearTimer" onclick="clearTimer()">🛑</button>
-                    <audio id="timerAlarm" src="taskly_timer_cut.m4a" preload="auto" style="display: none;"></audio>
-                </div>
-            </div>
-            <div id="alarm" class="timer">
-                <h2>alarms</h2>
-                <input type="text" id="alarmName" placeholder="alarm name">
+            <div id="dateSettings" class="dateSettings">
+                <label for="secondsToggle">toggle seconds</label>
+                <input type="checkbox" id="secondsToggle" name="secondsToggle">
                 <br>
-                <input type="time" id="alarmSelect">
-                <button onclick="setAlarm()">set alarm</button>
-                <div class="actualTimer">
-                    <p id="alarmNameShown"></p>
-                    <p id="alarmPresenter"></p>
-                    <button id="clearAlarm" onclick="clearAlarm()">🛑</button>
+                <label for="militaryTime">toggle military time</label>
+                <input type="checkbox" id="militaryTime" name="militaryTime">
+                <br>
+                <label for="timeZoneToggle">toggle time zone identifier</label>
+                <input type="checkbox" id="timeZoneToggle" name="timeZoneToggle" checked>
+                <br>
+                <label for="messageToggle">toggle message</label>
+                <input type="checkbox" id="messageToggle" name="messageToggle">
+                <br>
+                <label for="quoteToggle">toggle quotes</label>
+                <input type="checkbox" id="quoteToggle" name="quoteToggle" onclick="quoteToggle()" checked>
+                <br>
+                <label for="colorSelector">clock color</label>
+                <select id="colorSelector">
+                    <option value="rgba(10, 10, 10)">black</option>
+                    <option value="rgba(82, 82, 82)">dark gray</option>
+                    <option value="rgba(142, 144, 145)"> light gray</option>
+                    <option value="rgba(204, 55, 55)">red</option>
+                    <option value="rgba(242, 139, 75)">orange</option>
+                    <option value="rgba(255, 201, 41)">yellow</option>
+                    <option value="rgba(87, 153, 80)">green</option>
+                    <option value="rgba(64, 178, 245)">light blue</option>
+                    <option value="rgba(41, 96, 128)">dark blue</option>
+                    <option value="rgba(190, 91, 217)">purple</option>
+                    <option value="custom">custom</option>
+                </select>
+                <br>
+                <div id="customColors">
+                    <input type="color" id="customColor" name="customColor">
                 </div>
+            </div>
+            <div class="mainArea">
+                <div id="taskManager" class="taskManager">
+                    <h2>tasks</h2>
+                    <p><i>all tasks are saved even if the browser tab is closed.</i></p>
+                    <button onclick="clearAllTasks()">clear all</button><br>
+                    <div class="taskSearch" id="taskSearchContainer">
+                        <label for="taskSearch"><img src="search-icon.png" width="25" height="25"></label>
+                        <input type="text" id="taskSearch" placeholder="search tasks">
+                    </div>
+                    <p id="noTasksAlert"></p>
+                    <audio id="taskCompleteConfirmation" src="task-complete-confirmation.mp3" preload="auto" style="display: none;"></audio>
+                    <div id="taskList"></div>
+                    <div id="taskInput">
+                        <input type="text" id="addTask" placeholder="start typing...">
+                        <button onclick="openTaskSettings();">settings</button>
+                        <button id="addTasks" onclick="buttonSelectForTaskList()">add</button><br>
+                    </div>
+                    <p id="completedTaskHeader"></p>
+                    <div id="removedTaskSearch" class="taskSearch">
+                        <label for="completedTaskSearch"><img src="search-icon.png" width="25" height="25>"></label>
+                        <input type="text" id="completedTaskSearch" placeholder="search completed tasks">
+                    </div>
+                    <br>
+                    <div id="completedTaskList"></div>
+                </div>
+                <div class="progressContainer">
+                    <h2>progress</h2>
+                    <h1 id="progressPercentage">100%</h1>
+                    <div id="progressLineContainer" style="display: flex;">
+                        <hr id="completeLine" style="border-style: solid;border-width: 5px;color: green;width: 0;transition: width 1s ease, color 1s ease;border-radius: 10px 0 0 10px;"><hr id="pendingLine" style="border-style: solid;border-width: 5px;color: lightgreen;width: 100%;transition: width 1s ease, color 1s ease;border-radius: 0 10px 10px 0;">
+                    </div>
+                    <div id="progressStatsContainer" style="display: flex;justify-content: center;">
+                        <div id="dueTasksStats" style="text-align: center;margin: 0 auto;">
+                            <p>incomplete tasks</p>
+                            <p id="pendingTaskInformation"></p>
+                        </div>
+                        <div id="completedTasksStats" style="text-align: center;margin: 0 auto;">
+                            <p>completed tasks</p>
+                            <p id="completedTasksInformation"></p>
+                        </div>
+                    </div>
+                    <div id="estimatedTimeContainer" style="text-align: center;">
+                        <p>estimated time remaining</p>
+                        <p id="estimatedTime"></p>
+                    </div>
+                    <p id="noProgressError" style="display: none;">create a task to get started.</p>
+                </div>
+            </div>
+            <div class="secondRow">
+                <div id="gradeCalculator" class="gradeCalculator">
+                    <h2>grade calculator</h2>
+                    <input type="text" id="className" placeholder="class name">
+                    <div id="pointsModeContainer">
+                        <label for="amtOfGraded">enter the amount of assignments you received grades for: </label>
+                        <input type="number" id="amtOfGraded">
+                        <div id="pointsModeInputs"></div>
+                        <button onclick="clearGradeCalculator()">clear calculator</button>
+                        <button onclick="calculatePointsGrade()">calculate grade</button>
+                    </div>
+                    <p id="finalGrade"></p>
+                    <button onclick="gradeToQuickNotes()">log grade in quick notes</button>
+                    <p id="logConfirmation"></p><hr>
+                    <p>for a more in-depth grade calculator, use the <a class="externalLink" href="https://www.fieldstoncalculator.com/calculatorhomepage" target="_blank">fieldston grade calculator</a>.</p>
+                </div>
+                <div class="timer">
+                    <h2>timers</h2>
+                    <div id="timerSetter">
+                        <input type="text" id="timerName" placeholder="timer name">
+                        <br>
+                        <input type="number" id="timerHours" placeholder="hours" min="0">
+                        :
+                        <input type="number" id="timerMinutes" placeholder="minutes" min="0" max="59">
+                        :
+                        <input type="number" id="timerSeconds" placeholder="seconds" min="0" max="59">
+                        <button onclick="setTimer()">create timer</button>
+                    </div>
+                    <div class="actualTimer">
+                        <p id="timerNameShown"></p>
+                        <p id="timerPresenter"></p>
+                        <button id="clearTimer" onclick="clearTimer()">🛑</button>
+                        <audio id="timerAlarm" src="taskly_timer_cut.m4a" preload="auto" style="display: none;"></audio>
+                    </div>
+                </div>
+            </div>
+            <div class="thirdRow">
+                <div id="alarm" class="timer">
+                    <h2>alarms</h2>
+                    <input type="text" id="alarmName" placeholder="alarm name">
+                    <br>
+                    <input type="time" id="alarmSelect">
+                    <button onclick="setAlarm()">set alarm</button>
+                    <div class="actualTimer">
+                        <p id="alarmNameShown"></p>
+                        <p id="alarmPresenter"></p>
+                        <button id="clearAlarm" onclick="clearAlarm()">🛑</button>
+                    </div>
+                </div>
+                <div class="freeNotes">
+                    <h2>quick notes</h2>
+                    <p><i>just a space to take some quick notes.</i></p>
+                    <textarea id="quickNotes" placeholder="start taking notes here..."></textarea><br>
+                    <button onclick="clearNotes()">🚫 clear</button>
+                    <button onclick="loadNotes()">🔃 load save</button>
+                    <button onclick="saveNotes()">💾 save</button><br>
+                    <p id="notesConfirmation"></p>
+                </div>
+            </div>
+            <div class="fourthRow">
+                <div class="music">
+                    <h2>music</h2>
+                    <p><i>enjoy some free samples of today's top hits.</i></p>
+                    <div id="securityWarning" class="securityWarning">
+                        <img src="security-icon.png">
+                        <h4>taskly security</h4>
+                        <p>this taskly widget is attempting to load a third-party application hosted at <a class="externalLink" href="https://music.apple.com">music.apple.com</a>. do you wish to proceed?</p>
+                        <button onclick="cancelMusic()"><b>no</b></button>
+                        <button onclick="approveMusic()">yes</button>
+                    </div>
+                    <div id="musicCanceled" style="display: none;">
+                        <img src="security-icon.png">
+                        <h4>taskly security</h4>
+                        <p>taskly security has blocked this third-party application from loading.</p>
+                        <button onclick="approveMusic()">load the application anyway</button>
+                    </div>
+                    <iframe id="musicPlayer" allow="autoplay *; encrypted-media *;" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;background:transparent;display:none;margin-left:auto;margin-right:auto;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src=""></iframe>
+                </div>
+                <div class="quickLinks">
+                    <h2>quick links</h2>
+                    <p><i>quick links to get you where you need to go faster.</i></p><br>
+                    <div id="linksWarning" class="externalWarning">
+                        <img src="security-icon.png">
+                        <h4>taskly security</h4>
+                        <p>taskly cannot guarantee the security or privacy of external websites.</p>
+                        <button onclick="acknowledgeSecurityWarning()">acknowledge</button>
+                    </div>
+                    <div id="linksList" style="display:none;">
+                        <a class="quickLink" href="https://classroom.google.com" target="_blank">google classroom</a><br><br><br>
+                        <a class="quickLink" href="https://docs.google.com" target="_blank">google docs</a><br><br><br>
+                        <a class="quickLink" href="https://drive.google.com" target="_blank">google drive</a><br><br><br>
+                        <a class="quickLink" href="https://www.docs.new" target="_blank">new google doc</a><br><br><br>
+                    </div>
+                </div>
+            </div>
+            <div class="fifthRow">
+                <div class="topStories">
+                    <h2>top stories</h2>
+                    <div class="nyTimesAcknowledgment">
+                        <p>from</p>
+                        <a href="https://www.nytimes.com" target="_blank"><img src="nyt_logo.png" width="96" height="54"></a>
+                    </div>
+                    <!-- <div class="taskSearch" id="storySearchContainer">
+                        <label for="storySearch"><img src="search-icon.png" width="25" height="25"></label>
+                        <input type="text" id="storySearch" placeholder="search stories">
+                    </div> -->
+                    <div id="topStoriesText"></div>
+                    <div id="storiesNavigator"></div>
+                    <div id="newsWarning" class="securityWarning">
+                        <img src="security-icon.png">
+                        <h4>taskly security</h4>
+                        <p id="newsWarningText">this taskly widget is attempting to load external content from <a class="externalLink" href="https://www.nytimes.com">www.nytimes.com</a>.</p>
+                        <button onclick="denyStories()" id="allowNews"><b>deny</b></button>
+                        <button onclick="authorizeStories()" id="blockNews">authorize</button>
+                        <button onclick="authorizeStories()" id="allowNewsAnyway" style="display: none;margin: 0 auto;">allow anyway</button>
+                    </div>
+                </div>
+                <div class="feedback">
+                    <h2>feedback</h2>
+                    <form id="feedbackForm" action="https://formspree.io/f/xyzyrrop" method="POST">
+                        <input type="text" id="name" name="name" placeholder="name*" required><br>
+                        <input type="email" id="email" name="email" placeholder="email*" required><br>
+                        <input type="text" id="subject" name="subject" placeholder="subject*" required><br>
+                        <textarea id="message" name="message" placeholder="message*" required></textarea><br>
+                        <input type="hidden" name="csrf_token" value="<?php echo $_SESSION['csrf_token']; ?>">
+                        <button type="reset">🚫 clear</button>
+                        <button id="submitButton">✉️ send</button>
+                        <p id="formMessage"></p>
+                    </form>
+                </div>
+            </div>
+            <div class="footer">
+                <div id="tasklyFooterLogo" style="display: flex;margin: 0 0 0 10px;">
+                    <img src="taskly_logo_nowords_removed.png" width="40.05" height="47.4">
+                    <img src="taskly-logo-justwords.png" width="133.8" height="47.4">
+                </div>
+                <p>copyright © 2025 taskly productivity, incorporated. all rights reserved.</p>
+                <p>map data © 2025 <a class="legalDocsLinks" href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a>.</p>
+                <p>weather data for the United States is provided by the <a class="legalDocsLinks" href="https://www.weather.gov" target="_blank">National Weather Service</a>.</p>
+                <p>taskly is a free-to-use product and does not sell or distribute personal information.</p>
+                <p>by continuing to use this website, you agree to taskly's <a class="legalDocsLinks" href="https://www.tasklyproductivity.com/legal/privacy-policy.html">privacy policy</a> and <a class="legalDocsLinks" href="https://www.tasklyproductivity.com/legal/terms-of-service.html">terms of service</a>.</p>
             </div>
         </div>
-        <div class="thirdRow">
-            <div class="freeNotes">
-                <h2>quick notes</h2>
-                <p><i>just a space to take some quick notes.</i></p>
-                <textarea id="quickNotes" placeholder="start taking notes here..."></textarea><br>
-                <button onclick="clearNotes()">🚫 clear</button>
-                <button onclick="loadNotes()">🔃 load save</button>
-                <button onclick="saveNotes()">💾 save</button><br>
-                <p id="notesConfirmation"></p>
-            </div>
-            <div class="music">
-                <h2>music</h2>
-                <p><i>enjoy some free samples of today's top hits.</i></p>
-                <div id="securityWarning" class="securityWarning">
-                    <img src="security-icon.png">
-                    <h4>taskly security</h4>
-                    <p>at taskly, we prioritize your security and work tirelessly to ensure that our website remains safe and secure. however, third-party applications may compromise this security by tracking your activity on taskly and across the web. we cannot verify the security of any applications or links that they provide.</p>
-                    <p>this taskly widget is attempting to load a third-party application hosted at <a class="externalLink" href="https://music.apple.com">music.apple.com</a>. do you wish to proceed?</p>
-                    <button onclick="cancelMusic()"><b>no</b></button>
-                    <button onclick="approveMusic()">yes</button>
-                </div>
-                <div id="musicCanceled" style="display: none;">
-                    <img src="security-icon.png">
-                    <h4>taskly security</h4>
-                    <p>taskly security has blocked this third-party application from loading.</p>
-                    <button onclick="approveMusic()">load the application anyway</button>
-                </div>
-                <iframe id="musicPlayer" allow="autoplay *; encrypted-media *;" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;background:transparent;display:none;margin-left:auto;margin-right:auto;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src=""></iframe>
-            </div>
+        <div id="externalLinkWarning">
+            <img src="security-icon.png">
+            <h4>taskly security</h4>
+            <p id="personalizedLinkWarning">a taskly widget is attempting to open an external website hosted at . are you sure you want to continue?</p>
+            <button id="declineExternalLink"><b>no</b></button>
+            <button id="validateExternalLink" onclick="openLink()">yes</button>
         </div>
-        <div class="fourthRow">
-            <div class="quickLinks">
-                <h2>quick links</h2>
-                <p><i>quick links to get you where you need to go faster.</i></p><br>
-                <div id="linksWarning" class="externalWarning">
-                    <img src="security-icon.png">
-                    <h4>taskly security</h4>
-                    <p>at taskly, we prioritize your security and work tirelessly to ensure that our website remains safe and secure. however, third-party applications may compromise this security by tracking your activity across the web. we cannot verify the security of any applications or links that they provide.</p>
-                    <p>taskly cannot guarantee the security or privacy of external websites.</p>
-                    <button onclick="acknowledgeSecurityWarning()">acknowledge</button>
-                </div>
-                <div id="linksList" style="display:none;">
-                    <a class="quickLink" href="https://classroom.google.com" target="_blank">google classroom</a><br><br><br>
-                    <a class="quickLink" href="https://docs.google.com" target="_blank">google docs</a><br><br><br>
-                    <a class="quickLink" href="https://drive.google.com" target="_blank">google drive</a><br><br><br>
-                    <a class="quickLink" href="https://www.docs.new" target="_blank">new google doc</a><br><br><br>
-                </div>
+        <div id="popupShadow"></div>
+        <div id="accountsCenter">
+            <div class="menuImageHeading">
+                <img src="taskly_modern_logo.png" height="40" width="133.5849056582">
+                <div class="menuImgHeadingSepLine"></div>
+                <img src="account_logo.png" width="40" height="40">
             </div>
-            <div class="feedback">
-                <h2>feedback</h2>
-                <form id="feedbackForm" action="https://formspree.io/f/xyzyrrop" method="POST">
-                    <input type="text" id="name" name="name" placeholder="name*" required><br>
-                    <input type="email" id="email" name="email" placeholder="email*" required><br>
-                    <input type="text" id="subject" name="subject" placeholder="subject*" required><br>
-                    <textarea id="message" name="message" placeholder="message*" required></textarea><br>
-                    <label for="logoUpload">do you have a logo idea for taskly? submit it here.</label><br>
-                    <input type="file" id="logoUpload" name="logoUpload"><br>
-                    <input type="hidden" name="csrf_token" value="<?php echo $_SESSION['csrf_token']; ?>">
-                    <button type="reset">🚫 clear</button>
-                    <button id="submitButton">✉️ send</button>
-                    <p id="formMessage"></p>
+            <h4>taskly accounts center</h4>
+            <div id="signIn">
+                <h2>sign in</h2>
+                <form id="signInForm">
+                    <input type="text" id="userName" name="username" placeholder="username"><br>
+                    <input type="password" id="password" name="password" placeholder="password"><br>
+                    <button class="submitAccount" type="submit">continue</button>
                 </form>
+                <p>new to taskly? <span class="switchLoginMethod" onclick="switchToSignup()">sign up.</span></p>
+            </div>
+            <div id="signUp" style="display: none;">
+                <h2>sign up</h2>
+                <form id="signUpForm">
+                    <input type="text" id="signUpFirstName" name="firstName" placeholder="first name"><br>
+                    <input type="text" id="signUpLastName" name="lastName" placeholder="last name"><br>
+                    <input type="email" id="signUpEmail" name="email" placeholder="email"><br>
+                    <input type="password" id="signUpPasswordSet" name="password" placeholder="password"><br>
+                    <input type="password" id="signUpPasswordConfirm" name="confirmPassword" placeholder="confirm password"><br>
+                    <button class="submitAccount" type="sumbit">continue</button>
+                </form>
+                <p>have a taskly account? <span class="switchLoginMethod" onclick="switchToSignIn()">sign in.</span></p>
             </div>
         </div>
-        <div class="footer">
-            <img src="taskly_logo_words.png" alt="the taskly logo" height="36.8" width="38.6">
-            <p>copyright (©) 2024 taskly productivity, incorporated. all rights reserved.</p>
-            <p>taskly is a free-to-use product and does not sell or distribute personal information.</p>
-            <p>by continuing to use this website, you agree to taskly's <a class="legalDocsLinks" href="https://taskly.fieldstoncalculator.com/privacy-policy">privacy policy</a> and <a class="legalDocsLinks" href="https://taskly.fieldstoncalculator.com/terms-of-service">terms of service</a>.</p>
+        <div id="taskSettings">
+            <h2>task settings</h2>
+            <p>due date</p>
+            <input id="taskDateTime" type="datetime-local">
+            <p>how many minutes will this task take?</p>
+            <div id="taskLength">
+                <input id="taskLengthHours" type="number" placeholder="h">
+                :
+                <input id="taskLengthMinutes" type="number" placeholder="m">
+            </div>
+            <div id="taskSettingsCompletionMenu">
+                <button>save</button>
+            </div>
         </div>
+        <!--
+        <div id="generalSettings">
+            <div class="menuImageHeading">
+                <img src="taskly_modern_logo.png" height="40" width="133.5849056582">
+                <div class="menuImgHeadingSepLine"></div>
+                <img src="settings_icon.png" width="40" height="40">
+            </div>
+        </div>
+        -->
         <script src="app.js"></script>
     </body>
 </html>
